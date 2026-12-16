@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Визитка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <canvas id="room" class="room" aria-hidden="true"></canvas>
+
+  <!-- Меню навигации (на телефоне превращается в бургер-меню) -->
+  <header class="nav" id="nav">
+
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="nav__menu" id="menu" aria-label="Навигация по странице">
+      <a href="#top" data-s="top">Главная</a>
+      <a href="#about" data-s="about">Достижения</a>
+      <a href="#tech" data-s="tech">Технологии</a>
+      <a href="#contact" data-s="contact">Контакты</a>
+      <a href="boudoir.html">Книга отзывов</a>
+      <button class="lights" id="lights" type="button" title="Переключить освещение">Свет</button>
+    </nav>
+  </header>
+
+  <!-- Секция 1: главный экран сайта-визитки -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__angel" aria-hidden="true"></div>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="hero__text">
+      <p class="eyebrow">Web-дизайн · Минск</p>
+      <h1>Привет! Я <span class="accent">Александра</span> — веб-дизайнер</h1>
+      <h2>Создаю <span id="typed">яркие и современные сайты</span><span class="caret"></span></h2>
+      <p class="lead">Верстаю аккуратные адаптивные страницы и превращаю идеи в понятные, красивые интерфейсы.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="#contact">Связаться со мной</a>
+        <a class="btn btn--ghost" href="#about">Смотреть дальше <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <figure class="hero__photo">
+      <div class="lace" aria-hidden="true"><svg viewBox='0 0 400 400' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-linecap='round'><circle cx='200' cy='200' r='192' stroke-width='1.5' stroke-dasharray='2 8'/><path transform='rotate(0 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(15 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(30 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(45 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(60 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(75 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(90 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(105 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(120 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(135 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(150 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(165 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(180 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(195 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(210 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(225 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(240 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(255 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(270 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(285 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(300 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(315 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(330 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><path transform='rotate(345 200 200)' d='M200 20 q16 14 0 34 q-16 -20 0 -34z'/><circle cx='200' cy='200' r='128' stroke-width='1.5' stroke-dasharray='1 10' stroke-width='4'/><circle cx='200' cy='200' r='110' stroke-width='1.2'/><circle cx='350.0' cy='200.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='347.7' cy='226.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='341.0' cy='251.3' r='2.2' fill='currentColor' stroke='none'/><circle cx='329.9' cy='275.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='314.9' cy='296.4' r='2.2' fill='currentColor' stroke='none'/><circle cx='296.4' cy='314.9' r='2.2' fill='currentColor' stroke='none'/><circle cx='275.0' cy='329.9' r='2.2' fill='currentColor' stroke='none'/><circle cx='251.3' cy='341.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='226.0' cy='347.7' r='2.2' fill='currentColor' stroke='none'/><circle cx='200.0' cy='350.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='174.0' cy='347.7' r='2.2' fill='currentColor' stroke='none'/><circle cx='148.7' cy='341.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='125.0' cy='329.9' r='2.2' fill='currentColor' stroke='none'/><circle cx='103.6' cy='314.9' r='2.2' fill='currentColor' stroke='none'/><circle cx='85.1' cy='296.4' r='2.2' fill='currentColor' stroke='none'/><circle cx='70.1' cy='275.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='59.0' cy='251.3' r='2.2' fill='currentColor' stroke='none'/><circle cx='52.3' cy='226.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='50.0' cy='200.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='52.3' cy='174.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='59.0' cy='148.7' r='2.2' fill='currentColor' stroke='none'/><circle cx='70.1' cy='125.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='85.1' cy='103.6' r='2.2' fill='currentColor' stroke='none'/><circle cx='103.6' cy='85.1' r='2.2' fill='currentColor' stroke='none'/><circle cx='125.0' cy='70.1' r='2.2' fill='currentColor' stroke='none'/><circle cx='148.7' cy='59.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='174.0' cy='52.3' r='2.2' fill='currentColor' stroke='none'/><circle cx='200.0' cy='50.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='226.0' cy='52.3' r='2.2' fill='currentColor' stroke='none'/><circle cx='251.3' cy='59.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='275.0' cy='70.1' r='2.2' fill='currentColor' stroke='none'/><circle cx='296.4' cy='85.1' r='2.2' fill='currentColor' stroke='none'/><circle cx='314.9' cy='103.6' r='2.2' fill='currentColor' stroke='none'/><circle cx='329.9' cy='125.0' r='2.2' fill='currentColor' stroke='none'/><circle cx='341.0' cy='148.7' r='2.2' fill='currentColor' stroke='none'/><circle cx='347.7' cy='174.0' r='2.2' fill='currentColor' stroke='none'/></g></svg></div>
+      <ul class="orbit" aria-hidden="true"><li style="--d:0s"><span>HTML5</span></li><li style="--d:-8s"><span>CSS3</span></li><li style="--d:-16s"><span>JS</span></li></ul>
+      <img src="images/me.jpg" alt="Фотография" width="480" height="600">
+      <img class="float float--compact" src="images/compact.png" alt="" aria-hidden="true">
+      <img class="float float--cherry" src="images/cherries.png" alt="" aria-hidden="true">
+
+    </figure>
+
+    <ul class="stack" aria-label="Мои инструменты">
+      <li>HTML5</li><li>CSS3</li><li>Figma</li><li>JavaScript</li><li>Git</li>
+    </ul>
+  </section>
+
+  <!-- Секция 2: Мои достижения -->
+  <section class="achievements" id="about">
+    <img class="lily lily--a" src="images/lilies.png" alt="" aria-hidden="true">
+    <div class="achievements__inner">
+      <div class="achievements__head">
+        <p class="eyebrow">Раздел 02</p>
+        <h2>Мои достижения</h2>
+        <p>Небольшие шаги, из которых складывается профессия: от первой страницы до адаптивных макетов.</p>
+      </div>
+      <div class="cards">
+        <article class="achievement">
+          <div class="achievement__img"><img src="images/ach-1.jpg" alt="Иллюстрация: Первая визитка" width="320" height="200"></div>
+          <div class="achievement__body">
+            <h3>Первая визитка</h3>
+            <p>Собрала адаптивный сайт-визитку на HTML и CSS: заголовки, фото, кнопки и ссылки.</p>
+            <button class="btn btn--accent more" type="button" data-title="Первая визитка" data-text="Сайт-визитка собрана из четырёх секций: главный экран, достижения, технологии и обратная связь. Вёрстка адаптивная, стили вынесены в отдельный файл style.css.">Подробнее</button>
+          </div>
+        </article>
+        <article class="achievement">
+          <div class="achievement__img"><img src="images/ach-2.jpg" alt="Иллюстрация: Освоила Flexbox" width="320" height="200"></div>
+          <div class="achievement__body">
+            <h3>Освоила Flexbox</h3>
+            <p>Научилась строить гибкие макеты: карточки в ряд на компьютере и в колонку на телефоне.</p>
+            <button class="btn btn--accent more" type="button" data-title="Освоила Flexbox" data-text="Карточки достижений выстроены на flexbox: в ряд на компьютере, по две на планшете и в колонку на телефоне благодаря медиазапросам.">Подробнее</button>
+          </div>
+        </article>
+        <article class="achievement">
+          <div class="achievement__img"><img src="images/ach-3.jpg" alt="Иллюстрация: Селекторы CSS" width="320" height="200"></div>
+          <div class="achievement__body">
+            <h3>Селекторы CSS</h3>
+            <p>Оформила страницу без единого встроенного стиля — только через CSS-селекторы.</p>
+            <button class="btn btn--accent more" type="button" data-title="Селекторы CSS" data-text="Страница раскрашена только через селекторы: универсальный, по тегу, классу и id, атрибутные, псевдоклассы и псевдоэлементы, потомки и соседи.">Подробнее</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция 3: Технологии, которыми я владею -->
+  <section class="tech" id="tech">
+    <div class="tech__inner">
+      <div class="tech__head">
+        <p class="eyebrow">Раздел 03</p>
+        <h2>Технологии, которыми я владею</h2>
+        <p>Инструменты, с помощью которых я превращаю макеты в живые адаптивные сайты.</p>
+      </div>
+      <div class="numbers">
+        <div><b data-to="8">0</b><span>лабораторных работ</span></div>
+        <div><b data-to="35">0</b><span>JS-функций</span></div>
+        <div><b data-to="87">0</b><span>автотестов</span></div>
+        <div><b data-to="4">0</b><span>секции сайта</span></div>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-card">
+          <div class="tech-card__icon"><img src="images/tech-html.svg" alt="Иконка: HTML5" width="72" height="72"></div>
+          <div class="tech-card__body">
+            <h3>HTML5</h3>
+            <p>Семантическая разметка: заголовки, секции, списки, таблицы, формы и изображения.</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <div class="tech-card__icon"><img src="images/tech-css.svg" alt="Иконка: CSS3" width="72" height="72"></div>
+          <div class="tech-card__body">
+            <h3>CSS3</h3>
+            <p>Селекторы, переменные, градиенты, тени, анимации и аккуратное оформление страниц.</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <div class="tech-card__icon"><img src="images/tech-flex.svg" alt="Иконка: Flexbox" width="72" height="72"></div>
+          <div class="tech-card__body">
+            <h3>Flexbox</h3>
+            <p>Гибкие одномерные макеты: выравнивание, порядок блоков, карточки в ряд и в колонку.</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <div class="tech-card__icon"><img src="images/tech-grid.svg" alt="Иконка: CSS Grid" width="72" height="72"></div>
+          <div class="tech-card__body">
+            <h3>CSS Grid</h3>
+            <p>Двумерные сетки: именованные области, fr-единицы, auto-fit и minmax.</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <div class="tech-card__icon"><img src="images/tech-responsive.svg" alt="Иконка: Адаптивная вёрстка" width="72" height="72"></div>
+          <div class="tech-card__body">
+            <h3>Адаптивная вёрстка</h3>
+            <p>Медиазапросы @media, относительные единицы, страницы для телефона, планшета и ПК.</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <div class="tech-card__icon"><img src="images/tech-git.svg" alt="Иконка: Git и GitHub Pages" width="72" height="72"></div>
+          <div class="tech-card__body">
+            <h3>Git и GitHub Pages</h3>
+            <p>Хранение версий проекта и публикация сайтов на GitHub Pages.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция 4: Обратная связь -->
+  <section class="contact" id="contact">
+    <img class="lily lily--b" src="images/lilies.png" alt="" aria-hidden="true">
+    <div class="contact__inner">
+      <div class="contact__head">
+        <p class="eyebrow">Раздел 04</p>
+        <h2>Обратная связь</h2>
+        <p>Есть вопрос, идея или предложение по сайту? Напишите мне, и я отвечу в течение пары дней.</p>
+      </div>
+      <div class="contact__grid">
+        <aside class="info">
+          <h3>Контакты</h3>
+          <ul>
+            <li><span class="ico">✉</span><div><b>Почта</b><a href="mailto:your@email.com">your@email.com</a></div></li>
+            <li><span class="ico">⌖</span><div><b>Город</b>Минск, Беларусь</div></li>
+            <li><span class="ico">◷</span><div><b>Время ответа</b>1–2 рабочих дня</div></li>
+          </ul>
+          <p class="info__note">Все поля формы проверяются прямо на странице, а отправленные сообщения сохраняются ниже.</p>
+        </aside>
+
+        <div class="fbwrap">
+          <form class="fb" id="fb" novalidate>
+            <div class="row2">
+              <label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" placeholder="Анна"><small class="err" data-for="name"></small></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="anna@example.com"><small class="err" data-for="email"></small></label>
+            </div>
+            <label class="field"><span>Тема</span>
+              <select name="topic"><option>Вопрос</option><option>Предложение по сайту</option><option>Сотрудничество</option><option>Другое</option></select>
+            </label>
+            <label class="field"><span>Сообщение <em id="fb-count">0 / 500</em></span>
+              <textarea name="message" rows="5" maxlength="500" placeholder="Расскажите, что хотите обсудить…"></textarea><small class="err" data-for="message"></small>
+            </label>
+            <fieldset class="rate"><legend>Оцените сайт</legend>
+              <div class="stars">
+                <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+                <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+                <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
+                <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+                <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+              </div>
+            </fieldset>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="check"><input type="checkbox" name="consent"><span>Я согласен(на) на обработку введённых данных</span></label>
+            <small class="err" data-for="consent"></small>
+            <button class="btn btn--accent send" type="submit"><span>Отправить сообщение</span><i class="spin"></i></button>
+            <p class="status" id="fb-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="done" id="fb-done" hidden>
+            <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+            <h3>Спасибо, сообщение отправлено!</h3>
+            <p id="fb-done-text"></p>
+            <button class="btn btn--accent" id="fb-again" type="button">Написать ещё</button>
+          </div>
+        </div>
+      </div>
+      <div class="history" id="fb-history" hidden>
+        <div class="history__head"><h3>Отправленные сообщения</h3><button class="link" id="fb-clear" type="button">Очистить</button></div>
+        <ul id="fb-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Всплывающее окно «Подробнее» и кнопка «Наверх» -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__x" id="modal-x" type="button" aria-label="Закрыть">×</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <button class="btn btn--accent" id="modal-ok" type="button">Понятно</button>
+    </div>
+  </div>
+  <button class="totop" id="totop" type="button" aria-label="Наверх">↑</button>
+
+  <script src="feedback.js"></script>
+  <script src="ui.js"></script>
+  <script src="fx.js"></script>
+  <script src="light.js"></script>
+  <script src="candle.js"></script>
+</body>
+</html>

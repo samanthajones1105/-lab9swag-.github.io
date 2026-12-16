@@ -1,0 +1,54 @@
+/* ===== Страница «Будуар»: бордовый бархат и леопард ===== */
+body.boudoir{background:#2a0810;color:#f1e0c4}
+body.boudoir .nav__logo,body.boudoir .nav__menu a,body.boudoir .lights{color:#f1e0c4}
+body.boudoir .nav__logo .rings i{border-color:#d9b676}
+body.boudoir .burger{background:rgba(255,255,255,.1)}body.boudoir .burger span{background:#f1e0c4}
+body.boudoir .nav__menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.vel{position:relative;isolation:isolate;overflow:hidden;min-height:82vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:140px 6vw 100px;color:#f6e8d0}
+.vel>*:not(.lily):not(.vel__bg){position:relative;z-index:1}
+.vel__bg{position:absolute;inset:-5%;z-index:-2;background:linear-gradient(rgba(42,6,14,.3),rgba(42,6,14,.8)),url(images/velvet.jpg) center/cover;filter:blur(2px) saturate(1.15);animation:velvet 26s ease-in-out infinite alternate}
+@keyframes velvet{to{transform:scale(1.08) translateY(-1.5%)}}
+.vel h1{margin:0;font:italic 600 clamp(3.6rem,11vw,8.5rem)/1 var(--head);color:#f3dfb4;text-shadow:0 6px 34px rgba(0,0,0,.65)}
+.vel__lead{max-width:48ch;margin:0 0 10px;font-size:1.12rem;color:#e6cdb5}
+.vel .eyebrow{color:#e6cd96;border-color:rgba(230,205,150,.55);background:rgba(0,0,0,.28)}
+.vel .btn{color:#f6e8d0}.vel .lily--a{right:-2%;bottom:-12%;opacity:.9}
+
+.leopard{height:104px;border-block:3px solid #b58a4c;box-shadow:inset 0 0 50px rgba(0,0,0,.65);background:url(images/leopard.jpg) 0 0/881px 104px repeat-x;animation:slide 40s linear infinite}
+@keyframes slide{to{background-position:-881px 0}}
+
+.soon{padding:100px 6vw 120px;background:radial-gradient(60% 70% at 50% 0%,#5a1220,#2a0810)}
+.soon__grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.panel{min-height:280px;display:grid;place-items:center;text-align:center;padding:30px;border:1px solid rgba(181,138,76,.75);outline:1px solid rgba(181,138,76,.3);outline-offset:7px;border-radius:4px;color:#e6cdb5;background:linear-gradient(rgba(42,6,14,.55),rgba(42,6,14,.85)),url(images/velvet.jpg) center/cover;box-shadow:0 30px 50px -30px #000;transition:transform .35s,box-shadow .35s}
+.panel:hover{transform:translateY(-8px);box-shadow:0 38px 60px -28px rgba(0,0,0,.9),0 0 30px rgba(217,182,118,.15)}
+.panel b{display:block;margin-bottom:8px;font:italic 600 2.2rem var(--head);color:#f3dfb4}.panel span{font:1.2rem var(--script);color:#d9bfa4}
+.foot{padding:34px 6vw;text-align:center;font:italic 1.1rem var(--head);color:#bfa07c;background:#1d050b;border-top:3px solid #b58a4c}
+.boudoir .totop{background:linear-gradient(135deg,#4a0e1a,#8d2236)}
+
+/* ===== Книга отзывов ===== */
+.vel--short{min-height:58vh}
+.rv{padding:90px 6vw 120px;background:radial-gradient(60% 50% at 20% 0%,#5a1220,#2a0810)}
+.rv__grid{max-width:1220px;margin:auto;display:grid;grid-template-columns:minmax(300px,.95fr) 1.2fr;gap:34px;align-items:start}
+.rv__form{padding:32px;border-radius:6px;outline:1px solid rgba(181,138,76,.35);outline-offset:7px}
+.rv__form h2{margin:0;font:italic 600 2.4rem var(--head);color:var(--ink)}
+.rv__note{margin:6px 0 22px;color:var(--mute);font-size:.95rem}
+.rv__side{display:grid;gap:24px}
+.rv-stats{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:28px;border:1px solid rgba(181,138,76,.7);border-radius:6px;background:linear-gradient(rgba(42,6,14,.55),rgba(42,6,14,.85)),url(images/velvet.jpg) center/cover}
+.rv-avg{display:grid;justify-items:center;gap:2px;text-align:center}
+.rv-avg b{font:600 4.4rem/1 var(--head);color:#f3dfb4}
+.rv-stars{font-size:1.6rem;letter-spacing:3px;background:linear-gradient(90deg,#d9b676 var(--p,0%),rgba(255,255,255,.22) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv-avg span{font-size:.9rem;color:#d9bfa4}
+.rv-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rv-bars li{display:grid;grid-template-columns:34px 1fr 26px;gap:10px;align-items:center;font-size:.9rem;color:#e6cdb5}.rv-bars em{font-style:normal;text-align:right}
+.rv-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.rv-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8d2236,#d9b676);animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0!important}}
+.rv-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.rv-card{padding:18px 20px;border:1px solid rgba(181,138,76,.6);border-left:4px solid #8d2236;border-radius:4px;background:rgba(42,6,14,.72);color:#e6cdb5;animation:rise .6s both cubic-bezier(.2,.7,.2,1);animation-delay:calc(var(--i)*70ms);transition:transform .3s,box-shadow .3s}
+.rv-card:hover{transform:translateY(-5px);box-shadow:0 22px 34px -22px #000,0 0 24px rgba(217,182,118,.12)}
+.rv-card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.rv-card b{font:600 1.35rem var(--script);color:#f3dfb4}.rv-card header span{color:#d9b676;letter-spacing:2px;font-size:.95rem}
+.rv-card p{margin:8px 0 0;font-size:.95rem;line-height:1.5}.rv-card p i{display:block;font:italic 600 .85rem var(--head);color:#bf9a6b;letter-spacing:.04em}
+.rv-card small{display:block;margin-top:10px;font-size:.75rem;color:#bf9a6b}.rv-card.mine{border-left-color:#d9b676}
+.rv-empty{grid-column:1/-1;margin:0;padding:34px;text-align:center;font:italic 1.3rem var(--head);color:#bf9a6b;border:1px dashed rgba(181,138,76,.5);border-radius:6px}
+@media (max-width:900px){.rv__grid{grid-template-columns:1fr}.rv-stats{grid-template-columns:1fr}}

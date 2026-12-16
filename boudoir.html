@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книга отзывов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="boudoir.css">
+</head>
+<body class="boudoir">
+  <canvas id="room" class="room" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="nav__menu" id="menu" aria-label="Навигация по сайту">
+      <a href="index.html#top">Главная</a>
+      <a href="index.html#about">Достижения</a>
+      <a href="index.html#tech">Технологии</a>
+      <a href="index.html#contact">Контакты</a>
+      <a href="boudoir.html" class="on">Книга отзывов</a>
+      <button class="lights" id="lights" type="button" title="Переключить освещение">Свет</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Бордовый бархат -->
+    <section class="vel vel--short" id="top">
+      <div class="vel__bg" aria-hidden="true"></div>
+      <img class="lily lily--a" src="images/lilies.png" alt="" aria-hidden="true">
+      <p class="eyebrow">Раздел 05</p>
+      <h1>Книга отзывов</h1>
+      <p class="vel__lead">Оцените сайт и расскажите, что понравилось и что можно улучшить.</p>
+      <a class="btn btn--primary" href="#reviews">Оставить отзыв ↓</a>
+    </section>
+
+    <!-- Леопардовая лента -->
+    <div class="leopard" aria-hidden="true"></div>
+
+    <!-- Отзывы -->
+    <section class="rv" id="reviews">
+      <div class="rv__grid">
+
+        <!-- Форма -->
+        <div class="fbwrap rv__form">
+          <h2>Оставьте отзыв</h2>
+          <p class="rv__note">Это займёт минуту. Имя можно указать любое, например псевдоним.</p>
+          <form class="fb" id="rv" novalidate>
+            <label class="field"><span>Ваше имя</span>
+              <input name="name" type="text" maxlength="40" autocomplete="name" placeholder="Анна">
+              <small class="err" data-for="name"></small></label>
+
+            <fieldset class="rate"><legend>Оценка сайта</legend>
+              <div class="stars">
+                <input type="radio" name="rating" id="rv5" value="5"><label for="rv5" title="5 — отлично">★</label>
+                <input type="radio" name="rating" id="rv4" value="4"><label for="rv4" title="4 — хорошо">★</label>
+                <input type="radio" name="rating" id="rv3" value="3"><label for="rv3" title="3 — нормально">★</label>
+                <input type="radio" name="rating" id="rv2" value="2"><label for="rv2" title="2 — слабо">★</label>
+                <input type="radio" name="rating" id="rv1" value="1"><label for="rv1" title="1 — плохо">★</label>
+              </div>
+              <small class="err" data-for="rating"></small>
+            </fieldset>
+
+            <label class="field"><span>Что понравилось <em id="c-liked">0 / 300</em></span>
+              <textarea name="liked" rows="3" maxlength="300" placeholder="Например: дизайн, свеча, анимации…"></textarea>
+              <small class="err" data-for="liked"></small></label>
+
+            <label class="field"><span>Что можно улучшить <em id="c-improve">0 / 300</em></span>
+              <textarea name="improve" rows="3" maxlength="300" placeholder="Например: скорость, текст, мобильная версия…"></textarea></label>
+
+            <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn--accent send" type="submit"><span>Отправить отзыв</span><i class="spin"></i></button>
+            <p class="status" id="rv-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="done" id="rv-done" hidden>
+            <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+            <h3>Спасибо за отзыв!</h3>
+            <p id="rv-done-text"></p>
+            <button class="btn btn--accent" id="rv-again" type="button">Оставить ещё один</button>
+          </div>
+        </div>
+
+        <!-- Статистика и стена отзывов -->
+        <div class="rv__side">
+          <div class="rv-stats">
+            <div class="rv-avg">
+              <b id="avg">0.0</b>
+              <div class="rv-stars" id="avg-stars" aria-hidden="true">★★★★★</div>
+              <span id="cnt">Пока нет отзывов</span>
+            </div>
+            <ul class="rv-bars" id="bars"></ul>
+          </div>
+          <div class="rv-wall" id="wall"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Спасибо, что заглянули</footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__x" id="modal-x" type="button" aria-label="Закрыть">×</button>
+      <h3 id="modal-title"></h3><p id="modal-text"></p>
+      <button class="btn btn--accent" id="modal-ok" type="button">Понятно</button>
+    </div>
+  </div>
+  <button class="totop" id="totop" type="button" aria-label="Наверх">↑</button>
+
+  <script>
+    // Фразы свечи для этой страницы
+    window.CANDLE_MSGS = ['Честный отзыв — лучший подарок автору сайта.', 'Что понравилось, а что можно улучшить? Напиши обо всём.', 'Оцени сайт по пятибалльной шкале.', 'Отзыв займёт всего минуту.'];
+    window.CANDLE_SECT = { reviews: 'Оставь отзыв о сайте.' };
+  </script>
+  <script src="ui.js"></script>
+  <script src="light.js"></script>
+  <script src="candle.js"></script>
+  <script src="reviews-data.js"></script>
+  <script src="reviews.js"></script>
+</body>
+</html>
